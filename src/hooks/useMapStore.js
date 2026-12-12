@@ -22,6 +22,8 @@ export const useMapStore = create(
       selectedFloor: 1,
       setSelectedFloor: (floor) => set({ selectedFloor: floor }),
       setFloorForRouteStep: (floor) => set({ selectedFloor: floor }),
+      navigationMode: 'indoor',
+      setNavigationMode: (mode) => set({ navigationMode: mode }),
 
       // Starting point and Destination point
       startLocation: null,

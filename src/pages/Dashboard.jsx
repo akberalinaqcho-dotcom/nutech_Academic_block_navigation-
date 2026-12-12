@@ -1,11 +1,12 @@
 import { useEffect, Suspense } from 'react'
 import { useMapStore } from '../hooks/useMapStore'
 import MapView from '../components/MapView'
+import OutdoorMap from '../components/OutdoorMap'
 import ErrorBoundary from '../components/ErrorBoundary'
 import { MapLoading } from '../components/Loading'
 
 function DashboardContent() {
-  const { calculateRoute, selectedRoom, startLocation } = useMapStore()
+  const { calculateRoute, selectedRoom, startLocation, navigationMode, setNavigationMode } = useMapStore()
 
   useEffect(() => {
     const handleCalculateRoute = () => {
@@ -32,7 +33,9 @@ function DashboardContent() {
             <button onClick={retry} className="nav-btn primary" style={{ marginTop: '12px' }}>Retry</button>
           </div>
         )}>
-          <MapView />
+          {navigationMode === 'outdoor'
+            ? <OutdoorMap onSwitchToIndoor={() => setNavigationMode('indoor')} />
+            : <MapView />}
         </ErrorBoundary>
       </Suspense>
     </div>

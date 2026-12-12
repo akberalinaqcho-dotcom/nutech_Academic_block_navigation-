@@ -1,0 +1,533 @@
+{
+  "nodes": [
+    {
+      "id": "F1-P1",
+      "floor": 1,
+      "name": "West corridor",
+      "x": 336,
+      "y": 420,
+      "type": "corridor",
+      "connections": [
+        { "target": "F1-P2", "distance": 5.6, "bidirectional": true }
+      ]
+    },
+    {
+      "id": "F1-P2",
+      "floor": 1,
+      "name": "Main lift",
+      "x": 582,
+      "y": 400,
+      "type": "corridor",
+      "connections": [
+        { "target": "F1-P1", "distance": 5.6, "bidirectional": true },
+        { "target": "F1-P3", "distance": 4.5, "bidirectional": true }
+      ],
+      "verticalConnections": ["F2-P2", "F5-P2", "F6-P2", "F7-P2", "F8-P2"]
+    },
+    {
+      "id": "F1-P3",
+      "floor": 1,
+      "name": "Corridor, middle",
+      "x": 784,
+      "y": 420,
+      "type": "corridor",
+      "connections": [
+        { "target": "F1-P2", "distance": 4.5, "bidirectional": true },
+        { "target": "F1-P4", "distance": 6.12, "bidirectional": true }
+      ]
+    },
+    {
+      "id": "F1-P4",
+      "floor": 1,
+      "name": "Corridor, east",
+      "x": 1019,
+      "y": 420,
+      "type": "corridor",
+      "connections": [
+        { "target": "F1-P3", "distance": 6.12, "bidirectional": true },
+        { "target": "F1-P5", "distance": 6.5, "bidirectional": true }
+      ]
+    },
+    {
+      "id": "F1-P5",
+      "floor": 1,
+      "name": "East stairs and lift",
+      "x": 1315,
+      "y": 440,
+      "type": "corridor",
+      "connections": [
+        { "target": "F1-P4", "distance": 6.5, "bidirectional": true },
+        { "target": "F1-P6", "distance": 5.7, "bidirectional": true }
+      ],
+      "verticalConnections": ["F2-P5", "F5-P5", "F6-P5", "F7-P5", "F8-P5"]
+    },
+    {
+      "id": "F1-P6",
+      "floor": 1,
+      "name": "Rest room",
+      "x": 1365,
+      "y": 320,
+      "type": "corridor",
+      "connections": [
+        { "target": "F1-P5", "distance": 5.7, "bidirectional": true }
+      ]
+    },
+    {
+      "id": "F2-P1",
+      "floor": 2,
+      "name": "Entrance",
+      "x": 505,
+      "y": 622,
+      "type": "corridor",
+      "connections": [
+        { "target": "F2-P2", "distance": 5.6, "bidirectional": true }
+      ]
+    },
+    {
+      "id": "F2-P2",
+      "floor": 2,
+      "name": "Main lift",
+      "x": 582,
+      "y": 388,
+      "type": "corridor",
+      "connections": [
+        { "target": "F2-P1", "distance": 5.6, "bidirectional": true },
+        { "target": "F2-P3", "distance": 4.5, "bidirectional": true }
+      ],
+      "verticalConnections": ["F1-P2", "F5-P2", "F6-P2", "F7-P2", "F8-P2"]
+    },
+    {
+      "id": "F2-P3",
+      "floor": 2,
+      "name": "Corridor, middle",
+      "x": 784,
+      "y": 414,
+      "type": "corridor",
+      "connections": [
+        { "target": "F2-P2", "distance": 4.5, "bidirectional": true },
+        { "target": "F2-P4", "distance": 6.12, "bidirectional": true }
+      ]
+    },
+    {
+      "id": "F2-P4",
+      "floor": 2,
+      "name": "Corridor, east",
+      "x": 1019,
+      "y": 420,
+      "type": "corridor",
+      "connections": [
+        { "target": "F2-P3", "distance": 6.12, "bidirectional": true },
+        { "target": "F2-P5", "distance": 6.5, "bidirectional": true }
+      ]
+    },
+    {
+      "id": "F2-P5",
+      "floor": 2,
+      "name": "East stairs and lift",
+      "x": 1315,
+      "y": 462,
+      "type": "corridor",
+      "connections": [
+        { "target": "F2-P4", "distance": 6.5, "bidirectional": true },
+        { "target": "F2-P6", "distance": 5.7, "bidirectional": true }
+      ],
+      "verticalConnections": ["F1-P5", "F5-P5", "F6-P5", "F7-P5", "F8-P5"]
+    },
+    {
+      "id": "F2-P6",
+      "floor": 2,
+      "name": "Rest room",
+      "x": 1372,
+      "y": 323,
+      "type": "corridor",
+      "connections": [
+        { "target": "F2-P5", "distance": 5.7, "bidirectional": true }
+      ]
+    },
+    {
+      "id": "F5-P1",
+      "floor": 5,
+      "name": "West corridor",
+      "x": 336,
+      "y": 420,
+      "type": "corridor",
+      "connections": [
+        { "target": "F5-P2", "distance": 5.6, "bidirectional": true }
+      ]
+    },
+    {
+      "id": "F5-P2",
+      "floor": 5,
+      "name": "Main lift",
+      "x": 582,
+      "y": 400,
+      "type": "corridor",
+      "connections": [
+        { "target": "F5-P1", "distance": 5.6, "bidirectional": true },
+        { "target": "F5-P3", "distance": 4.5, "bidirectional": true }
+      ],
+      "verticalConnections": ["F1-P2", "F2-P2", "F6-P2", "F7-P2", "F8-P2"]
+    },
+    {
+      "id": "F5-P3",
+      "floor": 5,
+      "name": "Corridor, middle",
+      "x": 784,
+      "y": 420,
+      "type": "corridor",
+      "connections": [
+        { "target": "F5-P2", "distance": 4.5, "bidirectional": true },
+        { "target": "F5-P4", "distance": 6.12, "bidirectional": true }
+      ]
+    },
+    {
+      "id": "F5-P4",
+      "floor": 5,
+      "name": "Corridor, east",
+      "x": 1019,
+      "y": 420,
+      "type": "corridor",
+      "connections": [
+        { "target": "F5-P3", "distance": 6.12, "bidirectional": true },
+        { "target": "F5-P5", "distance": 6.5, "bidirectional": true }
+      ]
+    },
+    {
+      "id": "F5-P5",
+      "floor": 5,
+      "name": "East stairs and lift",
+      "x": 1315,
+      "y": 440,
+      "type": "corridor",
+      "connections": [
+        { "target": "F5-P4", "distance": 6.5, "bidirectional": true },
+        { "target": "F5-P6", "distance": 5.7, "bidirectional": true }
+      ],
+      "verticalConnections": ["F1-P5", "F2-P5", "F6-P5", "F7-P5", "F8-P5"]
+    },
+    {
+      "id": "F5-P6",
+      "floor": 5,
+      "name": "Rest room",
+      "x": 1365,
+      "y": 320,
+      "type": "corridor",
+      "connections": [
+        { "target": "F5-P5", "distance": 5.7, "bidirectional": true }
+      ]
+    },
+    {
+      "id": "F6-P1",
+      "floor": 6,
+      "name": "West corridor",
+      "x": 336,
+      "y": 420,
+      "type": "corridor",
+      "connections": [
+        { "target": "F6-P2", "distance": 5.6, "bidirectional": true }
+      ]
+    },
+    {
+      "id": "F6-P2",
+      "floor": 6,
+      "name": "Main lift",
+      "x": 582,
+      "y": 400,
+      "type": "corridor",
+      "connections": [
+        { "target": "F6-P1", "distance": 5.6, "bidirectional": true },
+        { "target": "F6-P3", "distance": 4.5, "bidirectional": true }
+      ],
+      "verticalConnections": ["F1-P2", "F2-P2", "F5-P2", "F7-P2", "F8-P2"]
+    },
+    {
+      "id": "F6-P3",
+      "floor": 6,
+      "name": "Corridor, middle",
+      "x": 784,
+      "y": 420,
+      "type": "corridor",
+      "connections": [
+        { "target": "F6-P2", "distance": 4.5, "bidirectional": true },
+        { "target": "F6-P4", "distance": 6.12, "bidirectional": true }
+      ]
+    },
+    {
+      "id": "F6-P4",
+      "floor": 6,
+      "name": "Corridor, east",
+      "x": 1019,
+      "y": 420,
+      "type": "corridor",
+      "connections": [
+        { "target": "F6-P3", "distance": 6.12, "bidirectional": true },
+        { "target": "F6-P5", "distance": 6.5, "bidirectional": true }
+      ]
+    },
+    {
+      "id": "F6-P5",
+      "floor": 6,
+      "name": "East stairs and lift",
+      "x": 1315,
+      "y": 440,
+      "type": "corridor",
+      "connections": [
+        { "target": "F6-P4", "distance": 6.5, "bidirectional": true },
+        { "target": "F6-P6", "distance": 5.7, "bidirectional": true }
+      ],
+      "verticalConnections": ["F1-P5", "F2-P5", "F5-P5", "F7-P5", "F8-P5"]
+    },
+    {
+      "id": "F6-P6",
+      "floor": 6,
+      "name": "Rest room",
+      "x": 1365,
+      "y": 320,
+      "type": "corridor",
+      "connections": [
+        { "target": "F6-P5", "distance": 5.7, "bidirectional": true }
+      ]
+    },
+    {
+      "id": "F7-P1",
+      "floor": 7,
+      "name": "West corridor",
+      "x": 336,
+      "y": 420,
+      "type": "corridor",
+      "connections": [
+        { "target": "F7-P2", "distance": 5.6, "bidirectional": true }
+      ]
+    },
+    {
+      "id": "F7-P2",
+      "floor": 7,
+      "name": "Main lift",
+      "x": 582,
+      "y": 400,
+      "type": "corridor",
+      "connections": [
+        { "target": "F7-P1", "distance": 5.6, "bidirectional": true },
+        { "target": "F7-P3", "distance": 4.5, "bidirectional": true }
+      ],
+      "verticalConnections": ["F1-P2", "F2-P2", "F5-P2", "F6-P2", "F8-P2"]
+    },
+    {
+      "id": "F7-P3",
+      "floor": 7,
+      "name": "Corridor, middle",
+      "x": 784,
+      "y": 420,
+      "type": "corridor",
+      "connections": [
+        { "target": "F7-P2", "distance": 4.5, "bidirectional": true },
+        { "target": "F7-P4", "distance": 6.12, "bidirectional": true }
+      ]
+    },
+    {
+      "id": "F7-P4",
+      "floor": 7,
+      "name": "Corridor, east",
+      "x": 1019,
+      "y": 420,
+      "type": "corridor",
+      "connections": [
+        { "target": "F7-P3", "distance": 6.12, "bidirectional": true },
+        { "target": "F7-P5", "distance": 6.5, "bidirectional": true }
+      ]
+    },
+    {
+      "id": "F7-P5",
+      "floor": 7,
+      "name": "East stairs and lift",
+      "x": 1315,
+      "y": 440,
+      "type": "corridor",
+      "connections": [
+        { "target": "F7-P4", "distance": 6.5, "bidirectional": true },
+        { "target": "F7-P6", "distance": 5.7, "bidirectional": true }
+      ],
+      "verticalConnections": ["F1-P5", "F2-P5", "F5-P5", "F6-P5", "F8-P5"]
+    },
+    {
+      "id": "F7-P6",
+      "floor": 7,
+      "name": "Rest room",
+      "x": 1365,
+      "y": 320,
+      "type": "corridor",
+      "connections": [
+        { "target": "F7-P5", "distance": 5.7, "bidirectional": true }
+      ]
+    },
+    {
+      "id": "F8-P1",
+      "floor": 8,
+      "name": "West corridor",
+      "x": 336,
+      "y": 420,
+      "type": "corridor",
+      "connections": [
+        { "target": "F8-P2", "distance": 5.6, "bidirectional": true }
+      ]
+    },
+    {
+      "id": "F8-P2",
+      "floor": 8,
+      "name": "Main lift",
+      "x": 582,
+      "y": 400,
+      "type": "corridor",
+      "connections": [
+        { "target": "F8-P1", "distance": 5.6, "bidirectional": true },
+        { "target": "F8-P3", "distance": 4.5, "bidirectional": true }
+      ],
+      "verticalConnections": ["F1-P2", "F2-P2", "F5-P2", "F6-P2", "F7-P2"]
+    },
+    {
+      "id": "F8-P3",
+      "floor": 8,
+      "name": "Corridor, middle",
+      "x": 784,
+      "y": 420,
+      "type": "corridor",
+      "connections": [
+        { "target": "F8-P2", "distance": 4.5, "bidirectional": true },
+        { "target": "F8-P4", "distance": 6.12, "bidirectional": true }
+      ]
+    },
+    {
+      "id": "F8-P4",
+      "floor": 8,
+      "name": "Corridor, east",
+      "x": 1019,
+      "y": 420,
+      "type": "corridor",
+      "connections": [
+        { "target": "F8-P3", "distance": 6.12, "bidirectional": true },
+        { "target": "F8-P5", "distance": 6.5, "bidirectional": true }
+      ]
+    },
+    {
+      "id": "F8-P5",
+      "floor": 8,
+      "name": "East stairs and lift",
+      "x": 1315,
+      "y": 440,
+      "type": "corridor",
+      "connections": [
+        { "target": "F8-P4", "distance": 6.5, "bidirectional": true },
+        { "target": "F8-P6", "distance": 5.7, "bidirectional": true }
+      ],
+      "verticalConnections": ["F1-P5", "F2-P5", "F5-P5", "F6-P5", "F7-P5"]
+    },
+    {
+      "id": "F8-P6",
+      "floor": 8,
+      "name": "Rest room",
+      "x": 1365,
+      "y": 320,
+      "type": "corridor",
+      "connections": [
+        { "target": "F8-P5", "distance": 5.7, "bidirectional": true }
+      ]
+    }
+  ],
+  "roomConnections": [
+    { "roomId": "F1-01", "nodeId": "F1-P3", "distance": 2.5 },
+    { "roomId": "F1-02", "nodeId": "F1-P4", "distance": 2.5 },
+    { "roomId": "F1-03", "nodeId": "F1-P6", "distance": 1.5 },
+    { "roomId": "F1-04", "nodeId": "F1-P1", "distance": 3.0 },
+    { "roomId": "F1-05", "nodeId": "F1-P2", "distance": 2.0 },
+    { "roomId": "F1-06", "nodeId": "F1-P4", "distance": 2.0 },
+    { "roomId": "F1-07", "nodeId": "F1-P2", "distance": 0.5 },
+    { "roomId": "F1-08", "nodeId": "F1-P5", "distance": 0.5 },
+    { "roomId": "F2-01", "nodeId": "F2-P1", "distance": 0.5 },
+    { "roomId": "F2-02", "nodeId": "F2-P2", "distance": 3.0 },
+    { "roomId": "F2-03", "nodeId": "F2-P2", "distance": 3.0 },
+    { "roomId": "F2-04", "nodeId": "F2-P3", "distance": 2.0 },
+    { "roomId": "F2-05", "nodeId": "F2-P4", "distance": 2.0 },
+    { "roomId": "F2-06", "nodeId": "F2-P3", "distance": 2.0 },
+    { "roomId": "F2-07", "nodeId": "F2-P4", "distance": 2.0 },
+    { "roomId": "F2-08", "nodeId": "F2-P6", "distance": 1.5 },
+    { "roomId": "F2-09", "nodeId": "F2-P2", "distance": 0.5 },
+    { "roomId": "F2-10", "nodeId": "F2-P5", "distance": 0.5 },
+    { "roomId": "F5-01", "nodeId": "F5-P1", "distance": 2.0 },
+    { "roomId": "F5-02", "nodeId": "F5-P1", "distance": 3.0 },
+    { "roomId": "F5-03", "nodeId": "F5-P1", "distance": 2.5 },
+    { "roomId": "F5-04", "nodeId": "F5-P4", "distance": 2.0 },
+    { "roomId": "F5-05", "nodeId": "F5-P4", "distance": 2.0 },
+    { "roomId": "F5-06", "nodeId": "F5-P6", "distance": 1.5 },
+    { "roomId": "F5-07", "nodeId": "F5-P1", "distance": 3.0 },
+    { "roomId": "F5-08", "nodeId": "F5-P1", "distance": 2.5 },
+    { "roomId": "F5-09", "nodeId": "F5-P1", "distance": 3.0 },
+    { "roomId": "F5-10", "nodeId": "F5-P3", "distance": 2.5 },
+    { "roomId": "F5-11", "nodeId": "F5-P4", "distance": 2.0 },
+    { "roomId": "F5-12", "nodeId": "F5-P4", "distance": 2.0 },
+    { "roomId": "F5-13", "nodeId": "F5-P5", "distance": 2.0 },
+    { "roomId": "F5-14", "nodeId": "F5-P1", "distance": 3.0 },
+    { "roomId": "F5-15", "nodeId": "F5-P3", "distance": 0.5 },
+    { "roomId": "F5-16", "nodeId": "F5-P5", "distance": 0.5 },
+    { "roomId": "F6-01", "nodeId": "F6-P1", "distance": 2.5 },
+    { "roomId": "F6-02", "nodeId": "F6-P3", "distance": 2.0 },
+    { "roomId": "F6-03", "nodeId": "F6-P4", "distance": 2.0 },
+    { "roomId": "F6-04", "nodeId": "F6-P4", "distance": 2.0 },
+    { "roomId": "F6-05", "nodeId": "F6-P6", "distance": 1.5 },
+    { "roomId": "F6-06", "nodeId": "F6-P1", "distance": 3.0 },
+    { "roomId": "F6-07", "nodeId": "F6-P1", "distance": 2.5 },
+    { "roomId": "F6-08", "nodeId": "F6-P2", "distance": 2.0 },
+    { "roomId": "F6-09", "nodeId": "F6-P3", "distance": 2.0 },
+    { "roomId": "F6-10", "nodeId": "F6-P4", "distance": 2.0 },
+    { "roomId": "F6-11", "nodeId": "F6-P5", "distance": 2.0 },
+    { "roomId": "F6-12", "nodeId": "F6-P2", "distance": 0.5 },
+    { "roomId": "F6-13", "nodeId": "F6-P5", "distance": 0.5 },
+    { "roomId": "F7-01", "nodeId": "F7-P3", "distance": 2.0 },
+    { "roomId": "F7-02", "nodeId": "F7-P4", "distance": 2.0 },
+    { "roomId": "F7-03", "nodeId": "F7-P4", "distance": 2.0 },
+    { "roomId": "F7-04", "nodeId": "F7-P6", "distance": 1.5 },
+    { "roomId": "F7-05", "nodeId": "F7-P1", "distance": 3.0 },
+    { "roomId": "F7-06", "nodeId": "F7-P3", "distance": 2.0 },
+    { "roomId": "F7-07", "nodeId": "F7-P5", "distance": 2.0 },
+    { "roomId": "F7-08", "nodeId": "F7-P2", "distance": 0.5 },
+    { "roomId": "F7-09", "nodeId": "F7-P5", "distance": 0.5 },
+    { "roomId": "F8-01", "nodeId": "F8-P1", "distance": 2.0 },
+    { "roomId": "F8-02", "nodeId": "F8-P1", "distance": 0.5 },
+    { "roomId": "F8-03", "nodeId": "F8-P1", "distance": 2.0 },
+    { "roomId": "F8-04", "nodeId": "F8-P3", "distance": 2.0 },
+    { "roomId": "F8-05", "nodeId": "F8-P4", "distance": 2.0 },
+    { "roomId": "F8-06", "nodeId": "F8-P4", "distance": 2.0 },
+    { "roomId": "F8-07", "nodeId": "F8-P6", "distance": 1.5 },
+    { "roomId": "F8-08", "nodeId": "F8-P1", "distance": 2.5 },
+    { "roomId": "F8-09", "nodeId": "F8-P2", "distance": 2.5 },
+    { "roomId": "F8-10", "nodeId": "F8-P3", "distance": 2.0 },
+    { "roomId": "F8-11", "nodeId": "F8-P4", "distance": 2.0 },
+    { "roomId": "F8-12", "nodeId": "F8-P2", "distance": 0.5 },
+    { "roomId": "F8-13", "nodeId": "F8-P5", "distance": 0.5 }
+  ],
+  "verticalConnections": [
+    { "fromFloor": 1, "toFloor": 2, "fromNode": "F1-P2", "toNode": "F2-P2", "type": "mainLift", "distance": 3.5 },
+    { "fromFloor": 2, "toFloor": 1, "fromNode": "F2-P2", "toNode": "F1-P2", "type": "mainLift", "distance": 3.5 },
+    { "fromFloor": 1, "toFloor": 5, "fromNode": "F1-P2", "toNode": "F5-P2", "type": "mainLift", "distance": 10.5 },
+    { "fromFloor": 5, "toFloor": 1, "fromNode": "F5-P2", "toNode": "F1-P2", "type": "mainLift", "distance": 10.5 },
+    { "fromFloor": 2, "toFloor": 5, "fromNode": "F2-P2", "toNode": "F5-P2", "type": "mainLift", "distance": 7.0 },
+    { "fromFloor": 5, "toFloor": 2, "fromNode": "F5-P2", "toNode": "F2-P2", "type": "mainLift", "distance": 7.0 },
+    { "fromFloor": 5, "toFloor": 6, "fromNode": "F5-P2", "toNode": "F6-P2", "type": "mainLift", "distance": 3.5 },
+    { "fromFloor": 6, "toFloor": 5, "fromNode": "F6-P2", "toNode": "F5-P2", "type": "mainLift", "distance": 3.5 },
+    { "fromFloor": 6, "toFloor": 7, "fromNode": "F6-P2", "toNode": "F7-P2", "type": "mainLift", "distance": 3.5 },
+    { "fromFloor": 7, "toFloor": 6, "fromNode": "F7-P2", "toNode": "F6-P2", "type": "mainLift", "distance": 3.5 },
+    { "fromFloor": 7, "toFloor": 8, "fromNode": "F7-P2", "toNode": "F8-P2", "type": "mainLift", "distance": 3.5 },
+    { "fromFloor": 8, "toFloor": 7, "fromNode": "F8-P2", "toNode": "F7-P2", "type": "mainLift", "distance": 3.5 },
+    { "fromFloor": 1, "toFloor": 2, "fromNode": "F1-P5", "toNode": "F2-P5", "type": "eastLift", "distance": 3.5 },
+    { "fromFloor": 2, "toFloor": 1, "fromNode": "F2-P5", "toNode": "F1-P5", "type": "eastLift", "distance": 3.5 },
+    { "fromFloor": 1, "toFloor": 5, "fromNode": "F1-P5", "toNode": "F5-P5", "type": "eastLift", "distance": 10.5 },
+    { "fromFloor": 5, "toFloor": 1, "fromNode": "F5-P5", "toNode": "F1-P5", "type": "eastLift", "distance": 10.5 },
+    { "fromFloor": 2, "toFloor": 5, "fromNode": "F2-P5", "toNode": "F5-P5", "type": "eastLift", "distance": 7.0 },
+    { "fromFloor": 5, "toFloor": 2, "fromNode": "F5-P5", "toNode": "F2-P5", "type": "eastLift", "distance": 7.0 },
+    { "fromFloor": 5, "toFloor": 6, "fromNode": "F5-P5", "toNode": "F6-P5", "type": "eastLift", "distance": 3.5 },
+    { "fromFloor": 6, "toFloor": 5, "fromNode": "F6-P5", "toNode": "F5-P5", "type": "eastLift", "distance": 3.5 },
+    { "fromFloor": 6, "toFloor": 7, "fromNode": "F6-P5", "toNode": "F7-P5", "type": "eastLift", "distance": 3.5 },
+    { "fromFloor": 7, "toFloor": 6, "fromNode": "F7-P5", "toNode": "F6-P5", "type": "eastLift", "distance": 3.5 },
+    { "fromFloor": 7, "toFloor": 8, "fromNode": "F7-P5", "toNode": "F8-P5", "type": "eastLift", "distance": 3.5 },
+    { "fromFloor": 8, "toFloor": 7, "fromNode": "F8-P5", "toNode": "F7-P5", "type": "eastLift", "distance": 3.5 }
+  ]
+}

@@ -24,6 +24,50 @@ export const useMapStore = create(
       setFloorForRouteStep: (floor) => set({ selectedFloor: floor }),
       navigationMode: 'indoor',
       setNavigationMode: (mode) => set({ navigationMode: mode }),
+      indoorSidebarOpen: false,
+      setIndoorSidebarOpen: (open) => set({ indoorSidebarOpen: open }),
+      verticalMode: 'auto', // 'auto' | 'lift' | 'stairs'
+      setVerticalMode: (mode) => {
+        set({ verticalMode: mode, isWalking: false, walkDistanceM: 0 })
+        get().calculateRoute()
+      },
+      combinedJourney: null, // { outdoorStartId, outdoorStartName, outdoorDistM, outdoorWalkingMin, indoorDestRoom }
+      setCombinedJourney: (journey) => set({ combinedJourney: journey }),
+      clearCombinedJourney: () => set({ combinedJourney: null }),
+      enterIndoorFromOutdoor: (overrideRoom = null) => {
+        const journey = get().combinedJourney
+        const destRoom = overrideRoom || journey?.indoorDestRoom || get().selectedRoom
+        const mainEntranceF2 = getNodeById('F2-01') || GRAPH_NODES.find(n => n.floor === 2 && n.type === 'Entrance') || getNodeById('F1-01')
+        set({
+          navigationMode: 'indoor',
+          indoorToOutdoor: null,
+          startLocation: mainEntranceF2,
+          selectedRoom: destRoom || null,
+          selectedFloor: 2,
+          isWalking: false,
+          walkDistanceM: 0,
+        })
+        if (mainEntranceF2 && destRoom) {
+          get().startWalk()
+        }
+      },
+      indoorToOutdoor: null, // { outdoorDestId, outdoorDestName, indoorDistM, autoStartOutdoor }
+      setIndoorToOutdoor: (val) => set({ indoorToOutdoor: val }),
+      clearIndoorToOutdoor: () => set({ indoorToOutdoor: null }),
+      enterOutdoorFromIndoor: (outdoorDest, indoorDistM = 0) => {
+        if (!outdoorDest) return
+        set({
+          navigationMode: 'outdoor',
+          combinedJourney: null,
+          isWalking: false,
+          indoorToOutdoor: {
+            outdoorDestId: outdoorDest.id,
+            outdoorDestName: outdoorDest.name,
+            indoorDistM,
+            autoStartOutdoor: true,
+          },
+        })
+      },
 
       // Starting point and Destination point
       startLocation: null,
@@ -65,10 +109,10 @@ export const useMapStore = create(
       setShowAnnotations: (val) => set({ showAnnotations: val }),
 
       calculateRoute: () => {
-        const { startLocation, selectedRoom } = get()
+        const { startLocation, selectedRoom, verticalMode } = get()
         if (!startLocation || !selectedRoom) return null
 
-        const result = findShortestPath(startLocation.id, selectedRoom.id)
+        const result = findShortestPath(startLocation.id, selectedRoom.id, verticalMode)
         if (!result) {
           set({
             currentRoute: null,

@@ -48,23 +48,29 @@ export default function Header({ onMenuClick }) {
         </Link>
         <div className="header-title">
           <h1>NUTECH University</h1>
-          <span>Indoor Map &amp; Distance Navigation · Floors 1–8</span>
+          <span>
+            {navigationMode === 'outdoor'
+              ? 'Outdoor Campus Navigation · Google Satellite'
+              : 'Indoor Map & Distance Navigation · Floors 1–8'}
+          </span>
         </div>
       </div>
 
-      <div style={{ display: 'flex', alignItems: 'center', gap: '6px', background: '#f1f5f9', padding: '4px', borderRadius: '10px', border: '1px solid #e2e8f0' }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: '4px', background: 'rgba(255,255,255,0.14)', padding: '4px', borderRadius: '12px', border: '1px solid rgba(255,255,255,0.18)' }}>
         <button
           type="button"
           onClick={() => setNavigationMode('indoor')}
           style={{
-            padding: '6px 12px',
-            borderRadius: '7px',
+            padding: '7px 14px',
+            borderRadius: '9px',
             border: 'none',
             cursor: 'pointer',
-            fontSize: '0.8rem',
-            fontWeight: 600,
-            background: navigationMode === 'indoor' ? '#1e3a5f' : 'transparent',
-            color: navigationMode === 'indoor' ? '#ffffff' : '#475569'
+            fontSize: '0.82rem',
+            fontWeight: 700,
+            transition: 'all 0.15s ease',
+            background: navigationMode === 'indoor' ? 'linear-gradient(135deg, #ff6b4a, #ea580c)' : 'transparent',
+            color: '#ffffff',
+            boxShadow: navigationMode === 'indoor' ? '0 2px 10px rgba(234,88,12,0.4)' : 'none'
           }}
         >
           Indoor (8 Floors)
@@ -73,31 +79,39 @@ export default function Header({ onMenuClick }) {
           type="button"
           onClick={() => setNavigationMode('outdoor')}
           style={{
-            padding: '6px 12px',
-            borderRadius: '7px',
+            padding: '7px 14px',
+            borderRadius: '9px',
             border: 'none',
             cursor: 'pointer',
-            fontSize: '0.8rem',
-            fontWeight: 600,
-            background: navigationMode === 'outdoor' ? '#2563eb' : 'transparent',
-            color: navigationMode === 'outdoor' ? '#ffffff' : '#475569'
+            fontSize: '0.82rem',
+            fontWeight: 700,
+            transition: 'all 0.15s ease',
+            background: navigationMode === 'outdoor' ? 'linear-gradient(135deg, #ff6b4a, #ea580c)' : 'transparent',
+            color: '#ffffff',
+            boxShadow: navigationMode === 'outdoor' ? '0 2px 10px rgba(234,88,12,0.4)' : 'none'
           }}
         >
           Outdoor (Campus)
         </button>
       </div>
 
-      <form className="header-search" onSubmit={handleSearch} role="search">
-        <SearchIcon className="search-icon" aria-hidden="true" />
-        <input
-          type="search"
-          name="search"
-          className="search-input"
-          placeholder="Search rooms, labs, offices, lifts..."
-          aria-label="Search destinations"
-          autoComplete="off"
-        />
-      </form>
+      {navigationMode !== 'outdoor' ? (
+        <form className="header-search" onSubmit={handleSearch} role="search">
+          <SearchIcon className="search-icon" aria-hidden="true" />
+          <input
+            type="search"
+            name="search"
+            className="search-input"
+            placeholder="Search rooms, labs, offices, lifts..."
+            aria-label="Search destinations"
+            autoComplete="off"
+          />
+        </form>
+      ) : (
+        <div style={{ width: '210px', textAlign: 'right', fontSize: '0.78rem', fontWeight: 600, color: '#fed7aa' }}>
+          Sector I-12, Islamabad
+        </div>
+      )}
     </header>
   )
 }

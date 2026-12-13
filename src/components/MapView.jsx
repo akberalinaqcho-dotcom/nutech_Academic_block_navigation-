@@ -1,6 +1,8 @@
 import { useRef, useEffect, useState, useCallback, useMemo, Suspense } from 'react'
 import { useMapStore, ALL_EXACT_ROOMS, GRAPH_NODES } from '../hooks/useMapStore'
 import { EXACT_FLOOR_PLANS } from '../data/exactFloorPlans'
+import { OUTDOOR_LOCATIONS } from '../data/outdoorCampusData'
+import { getNodeById } from '../algorithms/astar'
 import ErrorBoundary from './ErrorBoundary'
 import { MapLoading } from './Loading'
 
@@ -157,7 +159,18 @@ function MapViewInner() {
     setWalkDistanceM,
     setWalkSpeed,
     showAnnotations,
-    setShowAnnotations
+    setShowAnnotations,
+    verticalMode,
+    setVerticalMode,
+    indoorSidebarOpen,
+    setIndoorSidebarOpen,
+    combinedJourney,
+    clearCombinedJourney,
+    indoorToOutdoor,
+    setIndoorToOutdoor,
+    clearIndoorToOutdoor,
+    enterOutdoorFromIndoor,
+    setNavigationMode,
   } = useMapStore()
 
   const containerRef = useRef(null)
@@ -203,11 +216,11 @@ function MapViewInner() {
     const rect = container.getBoundingClientRect()
     if (rect.width <= 0 || rect.height <= 0) return
 
-    const padX = 48
-    const padY = 48
+    const padX = 16
+    const padY = 16
     const availW = Math.max(200, rect.width - padX)
     const availH = Math.max(200, rect.height - padY)
-    const scale = Math.min(availW / floorPlan.width, availH / floorPlan.height, 1.35)
+    const scale = Math.min(availW / floorPlan.width, availH / floorPlan.height, 1.65)
     const x = (rect.width - floorPlan.width * scale) / 2
     const y = (rect.height - floorPlan.height * scale) / 2
 
@@ -215,9 +228,9 @@ function MapViewInner() {
   }, [floorPlan, setMapTransform])
 
   useEffect(() => {
-    const timer = setTimeout(fitToScreen, 30)
+    const timer = setTimeout(fitToScreen, 40)
     return () => clearTimeout(timer)
-  }, [selectedFloor, fitToScreen])
+  }, [selectedFloor, indoorSidebarOpen, fitToScreen])
 
   // Character walking animation loop (requestAnimationFrame)
   const walkDistRef = useRef(walkDistanceM)
@@ -241,6 +254,15 @@ function MapViewInner() {
         const dest = currentRoute?.[currentRoute.length - 1]
         if (dest && dest.floor !== useMapStore.getState().selectedFloor) {
           setSelectedFloor(dest.floor)
+        }
+        const pendingOutdoor = useMapStore.getState().indoorToOutdoor
+        if (pendingOutdoor && pendingOutdoor.outdoorDestId && dest?.id === 'F2-01') {
+          const outLoc = OUTDOOR_LOCATIONS.find(l => l.id === pendingOutdoor.outdoorDestId)
+          if (outLoc) {
+            setTimeout(() => {
+              enterOutdoorFromIndoor(outLoc, routeDistance)
+            }, 350)
+          }
         }
         return
       }
@@ -505,6 +527,50 @@ function MapViewInner() {
         cursor: pickingMode ? 'crosshair' : isDragging ? 'grabbing' : 'grab'
       }}
     >
+      {/* Seamless Outdoor -> Indoor Combined Journey Banner */}
+      {combinedJourney && (
+        <div className="gm-overlay-ui" style={{
+          position: 'absolute',
+          top: '14px',
+          left: '50%',
+          transform: 'translateX(-50%)',
+          zIndex: 22,
+          display: 'flex',
+          alignItems: 'center',
+          gap: '10px',
+          padding: '8px 14px',
+          background: 'rgba(15, 41, 74, 0.94)',
+          color: '#ffffff',
+          borderRadius: '12px',
+          border: '1px solid #ff6b4a',
+          boxShadow: '0 8px 22px rgba(15, 41, 74, 0.25)',
+          fontSize: '0.78rem',
+          fontWeight: 600,
+          whiteSpace: 'nowrap',
+        }}>
+          <span style={{ color: '#fed7aa' }}>Campus → Indoor:</span>
+          <span>
+            {combinedJourney.outdoorStartName} ({combinedJourney.outdoorDistM} m) + {(routeDistance || 0).toFixed(1)} m Inside ={' '}
+            <strong style={{ color: '#ff6b4a' }}>{(combinedJourney.outdoorDistM + (routeDistance || 0)).toFixed(1)} m total</strong>
+          </span>
+          <button
+            type="button"
+            onClick={() => setNavigationMode('outdoor')}
+            style={{ padding: '4px 8px', borderRadius: '6px', border: 'none', background: '#ff6b4a', color: '#fff', fontWeight: 700, cursor: 'pointer', fontSize: '0.72rem' }}
+          >
+            ← Campus Map
+          </button>
+          <button
+            type="button"
+            onClick={clearCombinedJourney}
+            style={{ border: 'none', background: 'transparent', color: '#cbd5e1', cursor: 'pointer', fontWeight: 700 }}
+            title="Dismiss"
+          >
+            ×
+          </button>
+        </div>
+      )}
+
       {/* Picking Mode Banner */}
       {pickingMode && (
         <div className="gm-picking-banner gm-overlay-ui">
@@ -520,6 +586,7 @@ function MapViewInner() {
         <div className="gm-walk-banner gm-overlay-ui">
           <div className="gm-walk-status">
             <span className="gm-walk-badge">
+              akber naqcho ·{' '}
               {characterState.isFloorTransition
                 ? characterState.transitionText
                 : hasFinishedWalk
@@ -527,7 +594,7 @@ function MapViewInner() {
                   : characterState.stepText}
             </span>
             <span className="gm-walk-dist">
-              {walkDistanceM.toFixed(1)} / {(routeDistance || 0).toFixed(1)} m
+              {walkDistanceM.toFixed(1)} / {(routeDistance || 0).toFixed(1)} meter
             </span>
           </div>
           <div className="gm-walk-controls">
@@ -671,6 +738,65 @@ function MapViewInner() {
             )}
 
             {routeError && <div className="gm-route-alert">{routeError}</div>}
+
+            {/* Lift vs Stairs vertical choice */}
+            <div className="gm-vert-mode-row" role="group" aria-label="Floor transition preference">
+              {[
+                { key: 'auto', label: 'Shortest' },
+                { key: 'lift', label: 'Use Lift' },
+                { key: 'stairs', label: 'Use Stairs' },
+              ].map(opt => (
+                <button
+                  key={opt.key}
+                  type="button"
+                  className={`gm-vert-btn ${verticalMode === opt.key ? 'active' : ''}`}
+                  onClick={() => setVerticalMode(opt.key)}
+                >
+                  {opt.label}
+                </button>
+              ))}
+            </div>
+
+            {/* Indoor -> Outdoor Campus Exit selector */}
+            <div style={{ margin: '6px 0' }}>
+              <select
+                value={indoorToOutdoor?.outdoorDestId || ''}
+                onChange={(e) => {
+                  const val = e.target.value
+                  if (!val) {
+                    clearIndoorToOutdoor()
+                    return
+                  }
+                  const outLoc = OUTDOOR_LOCATIONS.find(l => l.id === val)
+                  const f2Entrance = getNodeById('F2-01')
+                  if (outLoc && f2Entrance) {
+                    setSelectedRoom(f2Entrance)
+                    setIndoorToOutdoor({
+                      outdoorDestId: outLoc.id,
+                      outdoorDestName: outLoc.name,
+                      indoorDistM: 0,
+                      autoStartOutdoor: false,
+                    })
+                  }
+                }}
+                style={{
+                  width: '100%',
+                  padding: '6px 8px',
+                  borderRadius: '8px',
+                  border: '1px solid #fed7aa',
+                  background: '#fff7ed',
+                  color: '#0f294a',
+                  fontSize: '0.76rem',
+                  fontWeight: 600,
+                }}
+                title="Walk out of Floor 2 Main Entrance onto the Campus Google Map"
+              >
+                <option value="">Or exit to Campus Point (Outdoor)…</option>
+                {OUTDOOR_LOCATIONS.map(l => (
+                  <option key={l.id} value={l.id}>Exit → {l.name}</option>
+                ))}
+              </select>
+            </div>
 
             {currentRoute && routeDistance != null && (
               <div className="gm-route-summary">
@@ -961,19 +1087,19 @@ function MapViewInner() {
           {/* Animated Walking Character Moving Along Shortest Path */}
           {characterState && characterState.floor === selectedFloor && (
             <g transform={`translate(${characterState.x}, ${characterState.y})`} pointerEvents="none">
-              {/* Outer pulse ring */}
-              <circle r="26" fill="rgba(24, 128, 56, 0.22)" className="gm-pulse-ring" />
+              {/* Double outer GPS pulse halo */}
+              <circle r="30" fill="rgba(22, 163, 74, 0.16)" className="gm-pulse-ring" />
+              <circle r="22" fill="rgba(22, 163, 74, 0.24)" />
               {/* Direction cone */}
               <g transform={`rotate(${characterState.angleDeg})`}>
-                <polygon points="18,-7 30,0 18,7" fill="#188038" stroke="#ffffff" strokeWidth="1.5" />
+                <polygon points="18,-7.5 32,0 18,7.5" fill="#16a34a" stroke="#ffffff" strokeWidth="1.6" />
               </g>
-              {/* Character badge & walking person icon */}
+              {/* Character badge & modern walking pedestrian avatar */}
               <g className={isWalking ? 'gm-char-bob' : ''}>
-                <circle r="17" fill="#188038" stroke="#ffffff" strokeWidth="3.5" />
-                {/* Person silhouette */}
-                <circle cx="0" cy="-6" r="3.6" fill="#ffffff" />
+                <circle r="18" fill="#16a34a" stroke="#ffffff" strokeWidth="3.5" />
+                <circle cx="0" cy="-6.5" r="3.4" fill="#ffffff" />
                 <path
-                  d="M-5.5,7 L-2.5,0.5 L0,-1.5 L3,0.5 L5.5,7 M-4.5,2 L0,-1 L4.5,2"
+                  d="M-5,7.5 L-1.8,1.5 L0.4,-1 L3,2 L5.2,7.5 M-4.5,2.2 L0,-1 L4.5,1.5"
                   fill="none"
                   stroke="#ffffff"
                   strokeWidth="2.4"
@@ -981,11 +1107,11 @@ function MapViewInner() {
                   strokeLinejoin="round"
                 />
               </g>
-              {/* Distance tag above character */}
-              <g transform="translate(0, -34)">
-                <rect x="-36" y="-12" width="72" height="20" rx="10" fill="#1d2a3a" stroke="#ffffff" strokeWidth="1.5" />
-                <text y="2" textAnchor="middle" fontSize="11" fontWeight="700" fill="#ffffff">
-                  {walkDistanceM.toFixed(1)} m
+              {/* Character name & distance tag above character */}
+              <g transform="translate(0, -39)">
+                <rect x="-78" y="-12" width="156" height="22" rx="11" fill="#0f294a" stroke="#ffffff" strokeWidth="1.6" />
+                <text y="3" textAnchor="middle" fontSize="11" fontWeight="700" fill="#ffffff">
+                  akber naqcho · {walkDistanceM.toFixed(1)} meter
                 </text>
               </g>
             </g>
@@ -998,6 +1124,27 @@ function MapViewInner() {
           style={{ position: 'absolute', inset: 0, pointerEvents: 'none' }}
           dangerouslySetInnerHTML={{ __html: floorPlan.overlayHtml }}
         />
+      </div>
+
+      {/* Top-Right Rooms List Toggle & Floor Switcher */}
+      <div className="gm-overlay-ui" style={{ position: 'absolute', top: '14px', right: '72px', zIndex: 18, display: 'flex', gap: '8px' }}>
+        <button
+          type="button"
+          onClick={() => setIndoorSidebarOpen(!indoorSidebarOpen)}
+          style={{
+            padding: '8px 12px',
+            borderRadius: '10px',
+            border: '1px solid #eadfd3',
+            background: indoorSidebarOpen ? '#0f294a' : 'rgba(255,255,255,0.95)',
+            color: indoorSidebarOpen ? '#ffffff' : '#0f294a',
+            fontSize: '0.8rem',
+            fontWeight: 700,
+            cursor: 'pointer',
+            boxShadow: '0 4px 12px rgba(15, 41, 74, 0.14)',
+          }}
+        >
+          {indoorSidebarOpen ? 'Hide Floors Panel' : 'Rooms & Floors (1–8)'}
+        </button>
       </div>
 
       {/* Right-Side Floor Switcher (Floors 1, 2, 3, 4, 5, 6, 7, 8) */}

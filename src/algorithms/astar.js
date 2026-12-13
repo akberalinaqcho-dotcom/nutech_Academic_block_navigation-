@@ -34,7 +34,7 @@ function heuristic(nodeId, targetId) {
 /**
  * Find shortest path from startId to endId using A*
  */
-export function findShortestPath(startId, endId) {
+export function findShortestPath(startId, endId, verticalMode = 'auto') {
   if (!NODE_MAP.has(startId) || !NODE_MAP.has(endId)) return null
 
   if (startId === endId) {
@@ -44,6 +44,7 @@ export function findShortestPath(startId, endId) {
       segments: [],
       totalDistance: 0,
       floorsInRoute: [node.floor],
+      verticalMode,
       instructions: [{
         floorChange: false,
         floor: node.floor,
@@ -73,7 +74,7 @@ export function findShortestPath(startId, endId) {
     if (current === null) break
 
     if (current === endId) {
-      return buildRouteResult(cameFrom, endId)
+      return buildRouteResult(cameFrom, endId, verticalMode)
     }
 
     openSet.delete(current)
@@ -81,7 +82,15 @@ export function findShortestPath(startId, endId) {
 
     for (const edge of WALK_ADJACENCY.get(current) || []) {
       if (closedSet.has(edge.to_id)) continue
-      const tentativeG = (gScore.get(current) ?? Infinity) + edge.distance_m
+      let stepCost = edge.distance_m
+      if (edge.edge_type === 'stairs') {
+        const nodeName = (NODE_MAP.get(current)?.name || '').toLowerCase()
+        const isMainLift = nodeName.includes('main')
+        const isStudentStairs = nodeName.includes('student')
+        if (verticalMode === 'lift' && isStudentStairs) stepCost += 1000
+        if (verticalMode === 'stairs' && isMainLift) stepCost += 1000
+      }
+      const tentativeG = (gScore.get(current) ?? Infinity) + stepCost
 
       if (!openSet.has(edge.to_id)) {
         openSet.add(edge.to_id)
@@ -98,7 +107,7 @@ export function findShortestPath(startId, endId) {
   return null
 }
 
-function buildRouteResult(cameFrom, endId) {
+function buildRouteResult(cameFrom, endId, verticalMode = 'auto') {
   const pathNodes = []
   const segments = []
   let curr = endId
@@ -131,13 +140,18 @@ function buildRouteResult(cameFrom, endId) {
   const instructions = segments.map(seg => {
     if (seg.floorChange) {
       const dir = seg.to.floor > seg.from.floor ? 'up' : 'down'
+      const modeWord = verticalMode === 'lift'
+        ? 'Take the Lift'
+        : verticalMode === 'stairs'
+          ? 'Use the Stairs'
+          : 'Go'
       return {
         floorChange: true,
         direction: dir,
         fromFloor: seg.from.floor,
         targetFloor: seg.to.floor,
         distance_m: seg.distance_m,
-        text: `Go ${dir} stairs/lift to Floor ${seg.to.floor} (${seg.distance_m.toFixed(1)} m)`
+        text: `${modeWord} ${dir} to Floor ${seg.to.floor} (${seg.distance_m.toFixed(1)} m)`
       }
     }
 

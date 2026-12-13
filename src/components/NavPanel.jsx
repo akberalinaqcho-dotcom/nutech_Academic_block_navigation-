@@ -87,7 +87,9 @@ function NavPanel() {
     walkDistanceM,
     startWalk,
     pauseWalk,
-    resumeWalk
+    resumeWalk,
+    verticalMode,
+    setVerticalMode
   } = useMapStore()
 
   // Active segment index for highlighting current step during character walk
@@ -114,7 +116,8 @@ function NavPanel() {
 
   const distanceDisplay = useMemo(() => {
     if (routeDistance == null) return '—'
-    return `${routeDistance.toFixed(2).replace(/\.00$/, '.0')} m`
+    const mins = Math.max(0.2, Math.round((routeDistance / 75) * 10) / 10)
+    return `${routeDistance.toFixed(2).replace(/\.00$/, '.0')} meter · ~${mins} min`
   }, [routeDistance])
 
   const canCalculateRoute = Boolean(startLocation && selectedRoom)
@@ -169,9 +172,26 @@ function NavPanel() {
         <div className="nav-row">
           <DistanceIcon />
           <div>
-            <span className="nav-label">Total Shortest Distance</span>
-            <div className="nav-value" style={{ fontSize: '0.92rem', color: '#188038', fontWeight: 700 }}>{distanceDisplay}</div>
+            <span className="nav-label">Shortest Distance &amp; ETA</span>
+            <div className="nav-value" style={{ fontSize: '0.9rem', color: '#15803d', fontWeight: 700 }}>{distanceDisplay}</div>
           </div>
+        </div>
+
+        <div className="gm-vert-mode-row" style={{ marginTop: '4px' }}>
+          {[
+            { key: 'auto', label: 'Auto' },
+            { key: 'lift', label: 'Lift' },
+            { key: 'stairs', label: 'Stairs' },
+          ].map(opt => (
+            <button
+              key={opt.key}
+              type="button"
+              className={`gm-vert-btn ${verticalMode === opt.key ? 'active' : ''}`}
+              onClick={() => setVerticalMode(opt.key)}
+            >
+              {opt.label}
+            </button>
+          ))}
         </div>
       </div>
 
